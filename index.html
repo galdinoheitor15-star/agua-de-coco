@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Restaurante Água de Coco Caruaru | Self-service com balança</title>
+<meta name="description" content="Cardápio digital do Restaurante Água de Coco, em Caruaru. Self-service com balança a R$ 5,49 por 100 g, de segunda a sexta, das 11h às 15h.">
+<meta name="robots" content="noindex"><!-- tirar quando o restaurante aprovar -->
+<meta name="theme-color" content="#0b4ba3">
+<meta property="og:title" content="Restaurante Água de Coco Caruaru">
+<meta property="og:description" content="Monte o prato na tela e veja quanto dá na balança.">
+<meta property="og:image" content="https://galdinoheitor15-star.github.io/agua-de-coco/img/prato.webp">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=2">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Restaurante Água de Coco Caruaru","servesCuisine":"Nordestina, self-service","address":{"@type":"PostalAddress","streetAddress":"Rua Silvino Macedo, 160","addressLocality":"Caruaru","addressRegion":"PE","postalCode":"55012-380","addressCountry":"BR"},"openingHours":"Mo-Fr 11:00-15:00","sameAs":["https://www.instagram.com/aguadecococaruarurestaurante/"]}</script>
+</head>
+<body>
+<a class="pular" href="#cardapio">Pular para o cardápio</a>
+
+<header class="topo">
+  <a class="marca" href="#abertura" aria-label="Água de Coco Caruaru, início"><img src="img/logo.svg" alt="" width="64" height="64"></a>
+  <nav aria-label="Principal">
+    <a href="#cardapio">Cardápio</a><a href="#balanca">Na balança</a><a href="#bolos">Bolos</a><a href="#onde">Onde fica</a>
+  </nav>
+</header>
+
+<section id="abertura" aria-label="Abertura">
+  <div class="palco">
+    <canvas id="cena" aria-hidden="true"></canvas>
+    <h1 class="so-leitor">Restaurante Água de Coco Caruaru. Abre a tampa que o almoço tá pronto.</h1>
+    <p class="legenda" data-de=".40" data-ate=".56">Salada, farofa, feijão, peixe frito.<br>Pegue um prato e siga a pista.</p>
+    <p class="legenda" data-de=".60" data-ate=".74">Aqui se paga pelo que pesa.</p>
+    <div class="convite">
+      <p><b id="aberto">Segunda a sexta, 11h às 15h</b><span>Self-service em Caruaru, R$ 5,49 por 100 g</span></p>
+      <a class="botao" href="#cardapio">Montar meu prato</a>
+    </div>
+  </div>
+</section>
+
+<main>
+<section id="cardapio">
+  <div class="trilho">
+    <div class="trilho-dentro">
+      <div class="secoes" role="navigation" aria-label="Partes do cardápio" id="secoes"></div>
+      <label class="busca"><span class="so-leitor">Buscar prato</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="busca" type="search" placeholder="Buscar prato" autocomplete="off"></label>
+      <button class="modo" id="modo" aria-pressed="false">Ver em lista</button>
+    </div>
+  </div>
+  <div id="pista"></div>
+  <p class="vazio" id="vazio" hidden>Esse prato não está na pista. Tente outro nome.</p>
+  <p class="aviso">A pista muda todo dia, então nem tudo daqui sai junto. As fotos são do buffet da casa.</p>
+</section>
+
+<section id="balanca">
+  <div class="bal">
+    <div class="bal-prato">
+      <canvas id="prato" width="900" height="900" role="img" aria-label="Seu prato visto de cima"></canvas>
+      <div class="visor"><div><span>Peso (g)</span><i id="vPeso"></i></div><div><span>Total (R$)</span><i id="vTotal"></i></div></div>
+    </div>
+    <div class="bal-conta">
+      <h2>Na balança</h2>
+      <div id="contaVazia">
+        <p>Seu prato ainda está vazio. Volte à pista e toque nos pratos, ou comece por um destes:</p>
+        <div class="prontos" id="prontos"></div>
+      </div>
+      <div id="contaCheia" hidden>
+        <ul id="itens"></ul>
+        <div class="acoes"><button class="botao azul" id="chamar">Chamar alguém pra almoçar</button><button class="liso" id="limpar">Esvaziar o prato</button></div>
+      </div>
+      <p class="miudo">Peso calculado por colherada média. O valor certo é o da balança do restaurante.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bolos">
+  <div class="fita">
+    <div class="fita-palco">
+      <canvas id="coco" width="684" height="1216" role="img" aria-label="Bolo de coco com cobertura de brigadeiro de coco e coco queimado"></canvas>
+      <div class="fita-texto">
+        <h2>Deixe espaço pro bolo</h2>
+        <p>Massa de coco, brigadeiro de coco por cima e coco queimado para terminar. Não podia faltar numa casa com este nome.</p>
+      </div>
+    </div>
+  </div>
+  <div class="vitrine">
+    <figure class="v1"><img src="img/c/pistache.webp" alt="Bolo de leite com cobertura verde de pistache escorrendo" loading="lazy" width="720" height="870"><figcaption>Leite com brigadeiro de pistache</figcaption></figure>
+    <figure class="v2"><img src="img/c/vulcao.webp" alt="Bolo cortado com calda cremosa escorrendo do meio" loading="lazy" width="720" height="518"><figcaption>Bolo vulcão</figcaption></figure>
+    <figure class="v3"><img src="img/c/pamonha.webp" alt="Fatia de bolo de pamonha amarelo e úmido" loading="lazy" width="690" height="760"><figcaption>Pamonha</figcaption></figure>
+    <figure class="v4"><img src="img/c/noiva.webp" alt="Fatias embaladas de bolo de noiva com cobertura branca" loading="lazy" width="760" height="676"><figcaption>Bolo de noiva</figcaption></figure>
+    <p>O bolo muda durante a semana. O do dia e o preço da fatia estão no balcão.</p>
+  </div>
+</section>
+
+<section id="vozes">
+  <h2 class="so-leitor">Avaliações do Google</h2>
+  <div class="coro" id="coro"></div>
+  <p class="nota"><b>4,2</b> no Google, em 73 avaliações. <a id="lerTudo" target="_blank" rel="noopener">Ler todas</a></p>
+</section>
+
+<section id="onde">
+  <div class="onde">
+    <figure><img src="img/fachada.webp" alt="Fachada do restaurante, com letreiro amarelo e azulejos azuis" loading="lazy" width="900" height="1600"></figure>
+    <div class="onde-texto">
+      <h2>Procure o letreiro amarelo</h2>
+      <p class="rua">Rua Silvino Macedo, 160<br>Maurício de Nassau, Caruaru</p>
+      <dl>
+        <div><dt>Almoço</dt><dd>Segunda a sexta, das 11h às 15h</dd></div>
+        <div><dt>Pagamento</dt><dd>Aceita cartões</dd></div>
+        <div><dt>Entrega</dt><dd>Não tem. A comida é servida no salão</dd></div>
+      </dl>
+      <div class="acoes"><a class="botao azul" id="mapa" target="_blank" rel="noopener">Traçar a rota</a><a class="liso" id="insta" target="_blank" rel="noopener">Ver no Instagram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><img src="img/logo.svg" alt="Restaurante Água de Coco Caruaru, desde 1961" width="150" height="150" loading="lazy"><p>Servindo almoço desde 1961.</p></footer>
+
+<aside class="doca" id="doca" aria-label="Seu prato" inert>
+  <a href="#balanca"><canvas id="mini" width="320" height="320" aria-hidden="true"></canvas><span class="doca-visor"><i id="dTotal"></i><small id="dPeso">0 g</small></span><b>Ver na balança</b></a>
+</aside>
+<p class="so-leitor" id="fala" aria-live="polite"></p>
+<script type="module" src="js/site.js?v=2"></script>
+</body>
+</html>
